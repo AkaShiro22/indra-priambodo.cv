@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indra Priambodo — Principal Systems Architect & Full-Stack Engineer</title>
+  <meta name="description" content="Portofolio interaktif, arsitektur sistem, dan Curriculum Vitae digital Indra Priambodo (https://indra-priambodo.cv/)." />
+  <link rel="canonical" href="https://indra-priambodo.cv/" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#03060e',
+            panel: '#090e1c',
+            surface: '#0f172a',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --accent-rgb: 56, 189, 248; /* Default Sky */
+      --accent-hex: #38bdf8;
+    }
+    body[data-theme="emerald"] {
+      --accent-rgb: 16, 185, 129;
+      --accent-hex: #10b981;
+    }
+    body[data-theme="violet"] {
+      --accent-rgb: 168, 85, 247;
+      --accent-hex: #a855f7;
+    }
+    body[data-theme="amber"] {
+      --accent-rgb: 245, 158, 11;
+      --accent-hex: #f59e0b;
+    }
+
+    body {
+      background-color: #03060e;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    .accent-text { color: var(--accent-hex); }
+    .accent-bg { background-color: var(--accent-hex); }
+    .accent-border { border-color: rgba(var(--accent-rgb), 0.35); }
+    .accent-soft { background-color: rgba(var(--accent-rgb), 0.1); }
+    .accent-glow { box-shadow: 0 10px 30px -10px rgba(var(--accent-rgb), 0.35); }
+
+    /* Glass & Spotlight Card */
+    .neo-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(9, 14, 28, 0.85));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(51, 65, 85, 0.55);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .neo-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(550px circle at var(--x, 50%) var(--y, 50%), rgba(var(--accent-rgb), 0.14), transparent 42%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .neo-card:hover::before { opacity: 1; }
+    .neo-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.5);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px -15px rgba(var(--accent-rgb), 0.22);
+    }
+
+    /* Animated Scroll Progress Bar */
+    #scrollProgress {
+      background: linear-gradient(90deg, var(--accent-hex), #818cf8);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #03060e; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-hex); }
+
+    /* Print / PDF Export Optimization */
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      canvas, .no-print { display: none !important; }
+      .neo-card { background: #ffffff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; break-inside: avoid; }
+      .text-white, .text-slate-200, .text-slate-300 { color: #0f172a !important; }
+      .text-slate-400 { color: #475569 !important; }
+      .accent-text { color: #0284c7 !important; }
+    }
+  </style>
+</head>
+<body data-theme="sky" class="antialiased selection:bg-sky-500/30 selection:text-white">
+
+  <!-- Interactive Particle Network Canvas -->
+  <canvas id="networkCanvas" class="fixed inset-0 w-full h-full pointer-events-none -z-10 opacity-60 no-print"></canvas>
+
+  <!-- Top Scroll Progress -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-[60] bg-slate-900 no-print">
+    <div id="scrollProgress" class="h-full w-0 transition-all duration-75"></div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-void/80 border-b border-slate-800/75 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="relative w-9 h-9 rounded-xl accent-bg flex items-center justify-center text-void font-mono font-extrabold text-sm accent-glow group-hover:scale-105 transition">
+          IP
+          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-void"></span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-mono text-xs sm:text-sm font-bold text-white tracking-tight">
+            indra-priambodo<span class="accent-text">.cv</span>
+          </span>
+          <span class="text-[10px] font-mono text-slate-400 flex items-center gap-1.5">
+            <span class="text-emerald-400">●</span> NODE READY &bull; v3.0
+          </span>
+        </div>
+      </a>
+
+      <!-- Center Nav Pills -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-900/75 p-1 rounded-xl border border-slate-800/90">
+        <a href="#overview" data-i18n="nav_overview" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Profil</a>
+        <a href="#telemetry" data-i18n="nav_telemetry" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Live Telemetry</a>
+        <a href="#capabilities" data-i18n="nav_capabilities" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Keahlian</a>
+        <a href="#projects" data-i18n="nav_projects" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Arsip Sistem</a>
+        <a href="#terminal" data-i18n="nav_terminal" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Terminal CLI</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Theme Accent Dots -->
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800" title="Ganti Warna Aksen">
+          <button onclick="setTheme('sky')" class="w-3 h-3 rounded-full bg-sky-400 hover:scale-125 transition cursor-pointer"></button>
+          <button onclick="setTheme('emerald')" class="w-3 h-3 rounded-full bg-emerald-400 hover:scale-125 transition cursor-pointer"></button>
+          <button onclick="setTheme('violet')" class="w-3 h-3 rounded-full bg-purple-400 hover:scale-125 transition cursor-pointer"></button>
+          <button onclick="setTheme('amber')" class="w-3 h-3 rounded-full bg-amber-400 hover:scale-125 transition cursor-pointer"></button>
+        </div>
+
+        <button onclick="toggleLanguage()" id="langBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-mono text-slate-300 transition cursor-pointer">
+          ID/EN
+        </button>
+
+        <button onclick="openCmdPalette()" class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-mono text-slate-400 hover:text-white transition cursor-pointer">
+          <span>⌘K</span>
+        </button>
+
+        <button onclick="window.print()" data-i18n="btn_pdf" class="px-3.5 py-1.5 rounded-lg accent-bg text-void font-bold text-xs transition accent-glow hover:opacity-90 cursor-pointer">
+          Cetak CV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-14 space-y-20">
+
+    <!-- HERO BENTO GRID -->
+    <section id="overview" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      
+      <!-- Primary Hero Card -->
+      <div class="lg:col-span-8 neo-card rounded-3xl p-6 sm:p-10 flex flex-col justify-between space-y-8">
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full accent-soft accent-border border accent-text text-xs font-mono">
+              <span class="w-2 h-2 rounded-full accent-bg animate-ping"></span>
+              <span data-i18n="hero_badge">Open for High-Impact Engineering & Systems Architecture</span>
+            </span>
+            <div class="flex items-center gap-2 text-xs font-mono text-slate-400 bg-slate-950/80 px-3 py-1.5 rounded-lg border border-slate-800">
+              <span id="liveClock">WIB 00:00:00</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+              Indra Priambodo
+            </h1>
+            <div class="text-base sm:text-xl font-mono accent-text min-h-[1.75rem] flex items-center">
+              <span id="typewriterText">Principal Systems Architect & Full-Stack Engineer</span>
+              <span class="ml-1 inline-block w-2 h-5 accent-bg animate-pulse"></span>
+            </div>
+          </div>
+
+          <p data-i18n="hero_summary" class="text-slate-300/90 text-sm sm:text-base leading-relaxed max-w-2xl">
+            Merancang dan membangun platform web interaktif berkecepatan tinggi, ekosistem orkestrasi AI multi-gateway, bot otomasi asinkron berkapasitas tinggi, serta infrastruktur server Linux &amp; Docker yang terukur.
+          </p>
+        </div>
+
+        <!-- Primary Action Bar -->
+        <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
+          <a href="#projects" data-i18n="cta_explore" class="px-5 py-3 rounded-xl accent-bg text-void font-bold text-xs sm:text-sm transition accent-glow hover:opacity-90">
+            Eksplorasi Arsitektur & Proyek
+          </a>
+          <button onclick="downloadVCard()" data-i18n="cta_vcard" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-mono text-xs transition cursor-pointer flex items-center gap-2">
+            <span>+ Simpan Kontak (.vcf)</span>
+          </button>
+          <button onclick="copyText('https://indra-priambodo.cv/', this)" class="px-4 py-3 rounded-xl bg-slate-950/80 hover:bg-slate-900 text-slate-400 hover:text-white border border-slate-800 font-mono text-xs transition cursor-pointer">
+            Salin URL
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Bento Column: Live Metrics & Direct Channels -->
+      <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+        
+        <!-- Core Domain Spec -->
+        <div class="neo-card rounded-2xl p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+            <span>ARCHITECTURE</span>
+            <span class="accent-text font-bold">01 // AI & WEB</span>
+          </div>
+          <div class="mt-3">
+            <h2 class="text-lg font-bold text-white">Multi-Gateway & Agent Systems</h2>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              SSE streaming real-time, failover routing otomatis, dashboard orkestrasi agen, dan antarmuka WebAssembly.
+            </p>
+          </div>
+        </div>
+
+        <!-- Backend & Infra Spec -->
+        <div class="neo-card rounded-2xl p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+            <span>SYSTEMS & OPS</span>
+            <span class="text-emerald-400 font-bold">02 // ASYNC & VPS</span>
+          </div>
+          <div class="mt-3">
+            <h2 class="text-lg font-bold text-white">Python Asyncio, Node.js & Linux</h2>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              Ekosistem bot berkecepatan tinggi, pipeline otomasi CLI, kontainer Docker, reverse proxy, dan DNS routing.
+            </p>
+          </div>
+        </div>
+
+        <!-- Direct Communication Card -->
+        <div class="sm:col-span-2 lg:col-span-1 neo-card rounded-2xl p-5 flex items-center justify-between gap-4">
+          <div>
+            <div class="text-[11px] font-mono text-slate-400">DIRECT UPLINK</div>
+            <div class="text-sm font-bold text-white mt-0.5">Telegram &bull; @AkaShiro</div>
+            <div class="text-[11px] font-mono accent-text mt-0.5">Respon cepat untuk kolaborasi</div>
+          </div>
+          <a href="https://t.me/AkaShiro" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl accent-soft accent-border border accent-text font-mono text-xs font-semibold hover:opacity-80 transition shrink-0 no-print">
+            Kirim Pesan &nearr;
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- REAL-TIME ECOSYSTEM TELEMETRY -->
+    <section id="telemetry" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-i18n="sec_telemetry">Live Ecosystem Telemetry & Latency Monitor</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Pengukuran waktu respons endpoint aktif secara real-time, diurutkan otomatis berdasarkan kecepatan.</p>
+        </div>
+        <button onclick="measureAllEndpoints()" class="self-start sm:self-auto px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono accent-text transition cursor-pointer no-print">
+          ↻ Uji Latensi Sekarang
+        </button>
+      </div>
+
+      <div id="telemetryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TECHNICAL CAPABILITY MATRIX -->
+    <section id="capabilities" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+        <h2 data-i18n="sec_capabilities" class="text-lg sm:text-xl font-bold text-white tracking-tight">Matriks Keahlian & Stack Teknologi</h2>
+        <span class="text-xs font-mono text-slate-400">Klik kartu untuk melihat detail implementasi</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Domain 1 -->
+        <div class="neo-card rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-xl accent-soft accent-border border flex items-center justify-center accent-text font-mono font-bold text-base">
+              &lt;/&gt;
+            </div>
+            <span class="text-xs font-mono text-slate-400">FRONTEND & UI</span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Modern Web & Client-Side Media</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+              Antarmuka responsif berbasis komponen modern, animasi hardware-accelerated, serta pemrosesan audio/video langsung di browser tanpa beban server.
+            </p>
+          </div>
+          <div class="space-y-3 pt-1">
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span class="text-slate-300">HTML5 / Tailwind / Vanilla ES6+</span>
+                <span class="accent-text">96%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full accent-bg rounded-full" style="width: 96%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span class="text-slate-300">FFmpeg.wasm & Canvas Rendering</span>
+                <span class="accent-text">90%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full accent-bg rounded-full" style="width: 90%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Domain 2 -->
+        <div class="neo-card rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-mono font-bold text-base">
+              { }
+            </div>
+            <span class="text-xs font-mono text-slate-400">BACKEND & AI</span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Async Automation & AI Orchestration</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+              Pemrosesan konkuren berkecepatan tinggi, integrasi gateway LLM multi-provider, streaming token SSE, dan pengembangan bot Telegram modular.
+            </p>
+          </div>
+          <div class="space-y-3 pt-1">
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span class="text-slate-300">Python (Asyncio / Aiohttp / TeleBot)</span>
+                <span class="text-indigo-400">95%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-indigo-400 rounded-full" style="width: 95%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span class="text-slate-300">Node.js, REST API & SQLite</span>
+                <span class="text-indigo-400">91%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-indigo-400 rounded-full" style="width: 91%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Domain 3 -->
+        <div class="neo-card rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+              $_
+            </div>
+            <span class="text-xs font-mono text-slate-400">INFRASTRUCTURE</span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Linux VPS, Containers & Edge</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+              Manajemen server produksi Linux, orkestrasi Docker, konfigurasi tunneling & keamanan jaringan, serta deployment cepat di Edge & Vercel.
+            </p>
+          </div>
+          <div class="space-y-3 pt-1">
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span class="text-slate-300">Linux Administration & Docker</span>
+                <span class="text-emerald-400">93%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-400 rounded-full" style="width: 93%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span class="text-slate-300">Reverse Proxy, DNS & CI/CD</span>
+                <span class="text-emerald-400">92%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-400 rounded-full" style="width: 92%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTERABLE PROJECTS + ARCHITECTURE INSPECTOR -->
+    <section id="projects" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div>
+          <h2 data-i18n="sec_projects" class="text-lg sm:text-xl font-bold text-white tracking-tight">Arsip Proyek & Inspektur Arsitektur</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Pilih kategori atau klik <span class="text-white font-semibold">"Bedah Arsitektur"</span> untuk melihat spesifikasi teknis sistem.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-1.5 no-print">
+          <button onclick="filterProjects('all', this)" class="proj-filter active px-3.5 py-1.5 rounded-lg text-xs font-mono accent-bg text-void font-bold transition cursor-pointer">Semua (4)</button>
+          <button onclick="filterProjects('ai', this)" class="proj-filter px-3.5 py-1.5 rounded-lg text-xs font-mono bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition cursor-pointer">AI & Web</button>
+          <button onclick="filterProjects('bot', this)" class="proj-filter px-3.5 py-1.5 rounded-lg text-xs font-mono bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition cursor-pointer">Automation & Bot</button>
+          <button onclick="filterProjects('media', this)" class="proj-filter px-3.5 py-1.5 rounded-lg text-xs font-mono bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition cursor-pointer">WebAssembly & CLI</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Project Card 1 -->
+        <article data-cat="ai" class="proj-card neo-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-md accent-soft accent-border border accent-text">MULTI-GATEWAY AI</span>
+              <span class="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live Production
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-white">AkaShiro AI Chat & Latency Router</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Platform percakapan AI terpadu dengan dukungan streaming respons SSE, pengukuran ping model secara real-time, pengurutan prioritas server otomatis, dan pengaturan gateway kustom.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">SSE Stream</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Auto Latency Sort</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Responsive UI</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2 text-xs font-mono">
+            <button onclick="openArchModal('gateway')" class="text-slate-300 hover:text-white underline decoration-slate-600 hover:decoration-white cursor-pointer no-print">
+              Bedah Arsitektur
+            </button>
+            <a href="https://akashiro-ai.web.id/" target="_blank" rel="noopener" class="accent-text font-semibold hover:opacity-80 flex items-center gap-1">
+              akashiro-ai.web.id &nearr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project Card 2 -->
+        <article data-cat="ai" class="proj-card neo-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-indigo-500/10 border border-indigo-500/30 text-indigo-400">VIRTUAL WORKSPACE</span>
+              <span class="text-xs font-mono text-sky-400">8-Floor Simulation</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">AkaShiro AI Corp — Virtual Office</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Antarmuka kantor virtual interaktif 8 lantai tempat berbagai agen AI spesialis beroperasi di tiap ruangan dan mengeksekusi tugas yang didelegasikan melalui CEO Dashboard.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Agent Orchestration</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">State Visualization</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Task Queue</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2 text-xs font-mono">
+            <button onclick="openArchModal('tower')" class="text-slate-300 hover:text-white underline decoration-slate-600 hover:decoration-white cursor-pointer no-print">
+              Bedah Arsitektur
+            </button>
+            <a href="https://tower.akashiro-ai.web.id/ceo" target="_blank" rel="noopener" class="accent-text font-semibold hover:opacity-80 flex items-center gap-1">
+              tower.akashiro-ai.web.id &nearr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project Card 3 -->
+        <article data-cat="bot" class="proj-card neo-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-purple-500/10 border border-purple-500/30 text-purple-400">ASYNC BOT ENGINE</span>
+              <span class="text-xs font-mono text-slate-400">Python 3 &bull; Aiohttp</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Modular Asynchronous Telegram Bot</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Arsitektur bot non-blocking menggunakan <code class="text-slate-300">AsyncTeleBot</code> dan <code class="text-slate-300">aiohttp</code> yang menggabungkan chat AI multi-gateway, sintesis gambar 9:16, TTS, QR, WHOIS, dan sistem game interaktif.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Non-Blocking I/O</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Plugin Architecture</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Media Pipeline</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2 text-xs font-mono">
+            <button onclick="openArchModal('bot')" class="text-slate-300 hover:text-white underline decoration-slate-600 hover:decoration-white cursor-pointer no-print">
+              Bedah Arsitektur
+            </button>
+            <a href="https://t.me/AkaShiroWRTxBot" target="_blank" rel="noopener" class="accent-text font-semibold hover:opacity-80 flex items-center gap-1">
+              @AkaShiroWRTxBot &nearr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project Card 4 -->
+        <article data-cat="media" class="proj-card neo-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-400">WEBASSEMBLY MEDIA</span>
+              <span class="text-xs font-mono text-slate-400">Client-Side Engine</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Mobile-First 9:16 Video Clipper</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Aplikasi web pemotong dan konversi rasio video vertikal 9:16 yang dioptimalkan penuh untuk perangkat seluler dengan eksekusi biner FFmpeg.wasm langsung di memori browser.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">FFmpeg.wasm</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Zero Server Upload</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">9:16 Framing</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2 text-xs font-mono">
+            <button onclick="openArchModal('clipper')" class="text-slate-300 hover:text-white underline decoration-slate-600 hover:decoration-white cursor-pointer no-print">
+              Bedah Arsitektur
+            </button>
+            <span class="text-slate-400">Single-Page WASM App</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CLI SHELL -->
+    <section id="terminal" class="space-y-4 no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+        <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">Interactive CV Terminal</h2>
+        <span class="text-xs font-mono text-slate-400">Gunakan <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-200">Tab</kbd> untuk autocomplete &bull; <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-200">↑/↓</kbd> riwayat</span>
+      </div>
+
+      <div class="rounded-2xl bg-[#02040a] border border-slate-800 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm">
+        <!-- Window Header -->
+        <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            <span class="ml-2 text-xs text-slate-400">session@indra-priambodo.cv:~</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="runQuickCmd('help')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 cursor-pointer">help</button>
+            <button onclick="runQuickCmd('whoami')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 cursor-pointer">whoami</button>
+            <button onclick="runQuickCmd('stack')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 cursor-pointer">stack</button>
+            <button onclick="runQuickCmd('ping')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] accent-text cursor-pointer">ping</button>
+            <button onclick="runQuickCmd('clear')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-rose-400 cursor-pointer">clear</button>
+          </div>
+        </div>
+
+        <!-- Output Stream -->
+        <div id="termOutput" class="p-4 sm:p-5 h-64 overflow-y-auto space-y-2 text-slate-300 leading-relaxed">
+          <div class="accent-text font-semibold">Indra Priambodo Interactive Shell [Kernel 3.0.0-cv]</div>
+          <div class="text-slate-400">Ketik <span class="text-emerald-400">help</span> untuk melihat daftar perintah, atau klik tombol pintasan di kanan atas terminal.</div>
+        </div>
+
+        <!-- Input Line -->
+        <form onsubmit="submitTerminal(event)" class="px-4 py-3 bg-slate-950 border-t border-slate-800/80 flex items-center gap-2">
+          <span class="text-emerald-400 font-bold select-none">guest@cv:~$</span>
+          <input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="Ketik perintah (mis. whoami, projects, vcard, ping)..." class="w-full bg-transparent text-white focus:outline-none placeholder-slate-600" />
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER CTA -->
+    <footer class="neo-card rounded-3xl p-6 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2">
+        <span class="text-xs font-mono accent-text uppercase tracking-wider">Let's Build Together</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Siap Mengeksekusi Ide & Sistem Anda</h2>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-xl">
+          Tersedia untuk pengembangan aplikasi web kustom, integrasi AI &amp; otomasi, serta arsitektur backend berkinerja tinggi.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 no-print">
+        <a href="https://t.me/AkaShiro" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl accent-bg text-void font-bold text-xs sm:text-sm transition accent-glow hover:opacity-90">
+          Hubungi via Telegram &nearr;
+        </a>
+        <button onclick="downloadVCard()" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-mono text-xs transition cursor-pointer">
+          Unduh vCard
+        </button>
+      </div>
+    </footer>
+
+    <div class="text-center text-xs font-mono text-slate-600 pb-6">
+      &copy; <span id="year"></span> Indra Priambodo &bull; <a href="https://indra-priambodo.cv/" class="hover:text-slate-400">https://indra-priambodo.cv/</a>
+    </div>
+  </main>
+
+  <!-- ARCHITECTURE INSPECTOR MODAL -->
+  <div id="archModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 no-print" onclick="if(event.target===this) closeArchModal()">
+    <div class="w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-mono accent-text uppercase">SYSTEM BLUEPRINT</span>
+          <h3 id="archTitle" class="text-lg font-bold text-white">Architecture Detail</h3>
+        </div>
+        <button onclick="closeArchModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 cursor-pointer">ESC</button>
+      </div>
+      <div id="archBody" class="p-5 sm:p-6 space-y-4 text-sm text-slate-300">
+        <!-- Dynamic Content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE (Ctrl+K / Cmd+K) -->
+  <div id="cmdModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 no-print" onclick="if(event.target===this) closeCmdPalette()">
+    <div class="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+        <span class="text-xs font-mono accent-text">COMMAND PALETTE</span>
+        <button onclick="closeCmdPalette()" class="text-xs font-mono text-slate-400 hover:text-white cursor-pointer">[ESC]</button>
+      </div>
+      <div class="p-2 divide-y divide-slate-800/60 font-mono text-xs sm:text-sm">
+        <button onclick="jumpTo('#overview')" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 rounded-lg text-slate-200 flex justify-between cursor-pointer">
+          <span>→ Profil & Ringkasan</span><span class="text-slate-500">#overview</span>
+        </button>
+        <button onclick="jumpTo('#telemetry')" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 rounded-lg text-slate-200 flex justify-between cursor-pointer">
+          <span>→ Uji Latensi Node Real-Time</span><span class="text-slate-500">#telemetry</span>
+        </button>
+        <button onclick="jumpTo('#projects')" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 rounded-lg text-slate-200 flex justify-between cursor-pointer">
+          <span>→ Arsip Proyek & Blueprint</span><span class="text-slate-500">#projects</span>
+        </button>
+        <button onclick="jumpTo('#terminal')" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 rounded-lg text-slate-200 flex justify-between cursor-pointer">
+          <span>→ Interactive CV Shell</span><span class="text-slate-500">#terminal</span>
+        </button>
+        <button onclick="closeCmdPalette(); downloadVCard()" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 rounded-lg text-emerald-400 flex justify-between cursor-pointer">
+          <span>+ Unduh Kartu Kontak (.vcf)</span><span>vCard</span>
+        </button>
+        <button onclick="closeCmdPalette(); window.print()" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 rounded-lg accent-text flex justify-between cursor-pointer">
+          <span>⎙ Cetak / Ekspor CV ke PDF</span><span>Print</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Year, Clock & Scroll Progress
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function updateClock() {
+      const t = new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour12: false });
+      document.getElementById('liveClock').textContent = `WIB ${t}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = scrolled + '%';
+    });
+
+    // 2. Theme Accent Switcher
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      localStorage.setItem('cv_accent_theme', theme);
+    }
+    const savedTheme = localStorage.getItem('cv_accent_theme');
+    if (savedTheme) setTheme(savedTheme);
+
+    // 3. Spotlight Hover Effect
+    document.querySelectorAll('.neo-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 4. Interactive Particle Mesh Canvas
+    const canvas = document.getElementById('networkCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const mouse = { x: null, y: null, radius: 140 };
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.45;
+        this.vy = (Math.random() - 0.5) * 0.45;
+        this.size = Math.random() * 1.8 + 0.6;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+      draw() {
+        const rgb = getComputedStyle(document.body).getPropertyValue('--accent-rgb').trim() || '56, 189, 248';
+        ctx.fillStyle = `rgba(${rgb}, 0.55)`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      const count = Math.min(65, Math.floor((canvas.width * canvas.height) / 22000));
+      particles = Array.from({ length: count }, () => new Particle());
+    }
+    initParticles();
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const rgb = getComputedStyle(document.body).getPropertyValue('--accent-rgb').trim() || '56, 189, 248';
+
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 120) {
+            ctx.strokeStyle = `rgba(${rgb}, ${(1 - dist / 120) * 0.16})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+
+        if (mouse.x !== null) {
+          const mdx = particles[i].x - mouse.x;
+          const mdy = particles[i].y - mouse.y;
+          const mdist = Math.hypot(mdx, mdy);
+          if (mdist < mouse.radius) {
+            ctx.strokeStyle = `rgba(${rgb}, ${(1 - mdist / mouse.radius) * 0.32})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+
+    // 5. Typewriter Role Rotator
+    const rolesList = [
+      "Principal Systems Architect & Full-Stack Engineer",
+      "Multi-Gateway AI & Agent Orchestration Builder",
+      "Asynchronous Python & Node.js Automation Engineer",
+      "Linux VPS, Docker & Edge Infrastructure Specialist"
+    ];
+    let rIndex = 0, cIndex = 0, isDeleting = false;
+    const typeEl = document.getElementById('typewriterText');
+    function runTypewriter() {
+      const word = rolesList[rIndex];
+      typeEl.textContent = isDeleting ? word.substring(0, cIndex--) : word.substring(0, cIndex++);
+      let speed = isDeleting ? 30 : 55;
+      if (!isDeleting && cIndex === word.length + 1) {
+        isDeleting = true;
+        speed = 2000;
+      } else if (isDeleting && cIndex < 0) {
+        isDeleting = false;
+        rIndex = (rIndex + 1) % rolesList.length;
+        cIndex = 0;
+        speed = 300;
+      }
+      setTimeout(runTypewriter, speed);
+    }
+    runTypewriter();
+
+    // 6. Real-Time Latency Monitor (Sorted Fastest First)
+    const nodes = [
+      { label: "CV Primary Portal", url: "https://indra-priambodo.cv/" },
+      { label: "AI Multi-Gateway", url: "https://akashiro-ai.web.id/" },
+      { label: "Virtual AI Tower", url: "https://tower.akashiro-ai.web.id/ceo" },
+      { label: "Telegram Bot API", url: "https://api.telegram.org" }
+    ];
+
+    async function probeNode(node) {
+      const t0 = performance.now();
+      try {
+        await fetch(node.url, { mode: 'no-cors', cache: 'no-store' });
+        const ms = Math.max(1, Math.round(performance.now() - t0));
+        return { ...node, ms, up: true };
+      } catch {
+        return { ...node, ms: 9999, up: false };
+      }
+    }
+
+    async function measureAllEndpoints() {
+      const grid = document.getElementById('telemetryGrid');
+      grid.innerHTML = `<div class="col-span-full text-xs font-mono accent-text animate-pulse">Memindai latensi node aktif...</div>`;
+      const res = await Promise.all(nodes.map(probeNode));
+      res.sort((a, b) => a.ms - b.ms);
+
+      grid.innerHTML = res.map((n, idx) => `
+        <div class="neo-card rounded-xl p-4 flex flex-col justify-between space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-white flex items-center gap-1.5">
+              <span class="text-[10px] font-mono text-slate-500">#${idx + 1}</span> ${n.label}
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-mono ${n.up ? 'text-emerald-400' : 'text-rose-400'}">
+              <span class="w-2 h-2 rounded-full ${n.up ? 'bg-emerald-400' : 'bg-rose-400'}"></span>
+              ${n.up ? n.ms + ' ms' : 'DOWN'}
+            </span>
+          </div>
+          <div class="text-[11px] font-mono text-slate-400 truncate">${n.url.replace('https://', '')}</div>
+        </div>
+      `).join('');
+    }
+    measureAllEndpoints();
+
+    // 7. Project Filter
+    function filterProjects(cat, btn) {
+      document.querySelectorAll('.proj-filter').forEach(b => {
+        b.classList.remove('accent-bg', 'text-void', 'font-bold');
+        b.classList.add('bg-slate-900', 'text-slate-300');
+      });
+      btn.classList.remove('bg-slate-900', 'text-slate-300');
+      btn.classList.add('accent-bg', 'text-void', 'font-bold');
+
+      document.querySelectorAll('.proj-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+
+    // 8. Architecture Blueprint Inspector Modal
+    const blueprints = {
+      gateway: {
+        title: "AkaShiro AI Multi-Gateway Architecture",
+        flow: "Client UI (Streaming Parser) ➔ Edge Router ➔ Health & Latency Probe ➔ Multi-LLM Provider Pool",
+        specs: [
+          "Pemrosesan Server-Sent Events (SSE) bertahap dengan latensi rendering < 16ms.",
+          "Pemantauan status endpoint otomatis dengan pengurutan berbasis waktu respons tercepat.",
+          "Dukungan konfigurasi gateway manual serta persistensi sesi lokal yang ringan."
+        ]
+      },
+      tower: {
+        title: "AkaShiro AI Corp — 8-Floor Virtual Office",
+        flow: "CEO Command Dashboard ➔ Task Dispatcher ➔ Specialized Floor Agents ➔ Real-Time Status Grid",
+        specs: [
+          "Visualisasi interaktif 8 lantai yang memetakan pembagian tugas tiap agen secara real-time.",
+          "Manajemen antrean instruksi terpusat dari panel kendali utama.",
+          "Antarmuka responsif berbasis grid untuk pemantauan lintas perangkat."
+        ]
+      },
+      bot: {
+        title: "Modular Asynchronous Telegram Ecosystem",
+        flow: "Telegram Webhook/Polling ➔ AsyncTeleBot Dispatcher ➔ Aiohttp Worker Pool ➔ External APIs",
+        specs: [
+          "Arsitektur asinkron penuh berbasis asyncio sehingga ribuan permintaan berjalan tanpa blocking.",
+          "Pemisahan modul fitur (AI Chat, 9:16 Image Gen, TTS, WHOIS, QR, dan state game).",
+          "Manajemen sesi dan penyimpanan state terstruktur."
+        ]
+      },
+      clipper: {
+        title: "Mobile-First 9:16 Video Clipper (WebAssembly)",
+        flow: "Local Video File ➔ SharedArrayBuffer / WASM Memory ➔ FFmpeg.wasm Transcoder ➔ Instant MP4 Export",
+        specs: [
+          "100% pemrosesan video di perangkat klien tanpa perlu mengunggah file ke server.",
+          "Preset rasio aspek vertikal 9:16 yang dikalibrasi khusus untuk layar smartphone.",
+          "Penggunaan memori terkontrol untuk menjaga stabilitas browser seluler."
+        ]
+      }
+    };
+
+    function openArchModal(key) {
+      const data = blueprints[key];
+      if (!data) return;
+      document.getElementById('archTitle').textContent = data.title;
+      document.getElementById('archBody').innerHTML = `
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs accent-text overflow-x-auto">
+          ${data.flow}
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-mono text-slate-400 uppercase">Highlight Teknis:</div>
+          <ul class="space-y-2 list-disc list-inside text-slate-300 text-xs sm:text-sm">
+            ${data.specs.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+      const m = document.getElementById('archModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeArchModal() {
+      const m = document.getElementById('archModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // 9. Interactive CLI Shell with History & Autocomplete
+    const termOutput = document.getElementById('termOutput');
+    const termInput = document.getElementById('termInput');
+    const cmdHistory = [];
+    let histIdx = -1;
+
+    const cliCommands = {
+      help: "Perintah tersedia: <span class='accent-text'>whoami</span>, <span class='accent-text'>stack</span>, <span class='accent-text'>projects</span>, <span class='accent-text'>contact</span>, <span class='accent-text'>ping</span>, <span class='accent-text'>vcard</span>, <span class='accent-text'>clear</span>",
+      whoami: "Indra Priambodo — Principal Systems Architect & Full-Stack Engineer. Portal resmi: https://indra-priambodo.cv/",
+      stack: "[Frontend] HTML5, Tailwind, ES6+, FFmpeg.wasm | [Backend] Python Asyncio, Aiohttp, Node.js | [Infra] Linux VPS, Docker, Nginx, DNS",
+      projects: "1. AkaShiro AI Multi-Gateway (akashiro-ai.web.id) | 2. Virtual AI Office 8-Floor (tower.akashiro-ai.web.id) | 3. Modular Async Telegram Bot | 4. Mobile 9:16 Video Clipper",
+      contact: "Telegram: https://t.me/AkaShiro | Web: https://indra-priambodo.cv/"
+    };
+
+    function writeTerm(html) {
+      const line = document.createElement('div');
+      line.innerHTML = html;
+      termOutput.appendChild(line);
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+
+    function runQuickCmd(cmd) {
+      termInput.value = cmd;
+      submitTerminal(new Event('submit'));
+    }
+
+    function submitTerminal(e) {
+      e.preventDefault();
+      const raw = termInput.value.trim();
+      if (!raw) return;
+      cmdHistory.unshift(raw);
+      histIdx = -1;
+      const cmd = raw.toLowerCase();
+
+      writeTerm(`<span class="text-emerald-400">guest@cv:~$</span> <span class="text-white">${raw}</span>`);
+      termInput.value = '';
+
+      if (cmd === 'clear') {
+        termOutput.innerHTML = '';
+        return;
+      }
+      if (cmd === 'ping') {
+        writeTerm(`<span class="accent-text">Menjalankan uji latensi real-time ke seluruh node...</span>`);
+        measureAllEndpoints();
+        return;
+      }
+      if (cmd === 'vcard') {
+        writeTerm(`<span class="text-emerald-400">Mengunduh kartu kontak digital Indra_Priambodo.vcf...</span>`);
+        downloadVCard();
+        return;
+      }
+      if (cliCommands[cmd]) {
+        writeTerm(cliCommands[cmd]);
+      } else {
+        writeTerm(`<span class="text-rose-400">Command not found:</span> '${raw}'. Ketik <span class="accent-text">help</span>.`);
+      }
+    }
+
+    termInput.addEventListener('keydown', e => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const val = termInput.value.trim().toLowerCase();
+        if (!val) return;
+        const match = Object.keys(cliCommands).concat(['ping', 'vcard', 'clear']).find(c => c.startsWith(val));
+        if (match) termInput.value = match;
+      } else if (e.key === 'ArrowUp') {
+        if (histIdx + 1 < cmdHistory.length) {
+          histIdx++;
+          termInput.value = cmdHistory[histIdx];
+        }
+      } else if (e.key === 'ArrowDown') {
+        if (histIdx > 0) {
+          histIdx--;
+          termInput.value = cmdHistory[histIdx];
+        } else {
+          histIdx = -1;
+          termInput.value = '';
+        }
+      }
+    });
+
+    // 10. Instant vCard (.vcf) Download & Copy Utility
+    function downloadVCard() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Priambodo;Indra;;;",
+        "FN:Indra Priambodo",
+        "TITLE:Principal Systems Architect & Full-Stack Engineer",
+        "URL:https://indra-priambodo.cv/",
+        "X-SOCIALPROFILE;type=telegram:https://t.me/AkaShiro",
+        "END:VCARD"
+      ].join("\n");
+      const blob = new Blob([vcard], { type: "text/vcard" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Indra_Priambodo.vcf";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text);
+      const prev = btn.textContent;
+      btn.textContent = "✓ Tersalin";
+      btn.classList.add('text-emerald-400', 'border-emerald-500/40');
+      setTimeout(() => {
+        btn.textContent = prev;
+        btn.classList.remove('text-emerald-400', 'border-emerald-500/40');
+      }, 1800);
+    }
+
+    // 11. Command Palette & Keyboard Shortcuts
+    function openCmdPalette() {
+      const m = document.getElementById('cmdModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeCmdPalette() {
+      const m = document.getElementById('cmdModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function jumpTo(id) {
+      closeCmdPalette();
+      location.hash = id;
+    }
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmdPalette();
+      } else if (e.key === 'Escape') {
+        closeCmdPalette();
+        closeArchModal();
+      }
+    });
+
+    // 12. Bilingual Switcher (ID / EN)
+    let lang = 'id';
+    const dict = {
+      id: {
+        nav_overview: "Profil",
+        nav_telemetry: "Live Telemetry",
+        nav_capabilities: "Keahlian",
+        nav_projects: "Arsip Sistem",
+        nav_terminal: "Terminal CLI",
+        btn_pdf: "Cetak CV",
+        hero_badge: "Open for High-Impact Engineering & Systems Architecture",
+        hero_summary: "Merancang dan membangun platform web interaktif berkecepatan tinggi, ekosistem orkestrasi AI multi-gateway, bot otomasi asinkron berkapasitas tinggi, serta infrastruktur server Linux & Docker yang terukur.",
+        cta_explore: "Eksplorasi Arsitektur & Proyek",
+        cta_vcard: "+ Simpan Kontak (.vcf)",
+        sec_telemetry: "Live Ecosystem Telemetry & Latency Monitor",
+        sec_capabilities: "Matriks Keahlian & Stack Teknologi",
+        sec_projects: "Arsip Proyek & Inspektur Arsitektur"
+      },
+      en: {
+        nav_overview: "Profile",
+        nav_telemetry: "Live Telemetry",
+        nav_capabilities: "Capabilities",
+        nav_projects: "Systems Archive",
+        nav_terminal: "CLI Shell",
+        btn_pdf: "Print CV",
+        hero_badge: "Open for High-Impact Engineering & Systems Architecture",
+        hero_summary: "Designing and building high-speed interactive web platforms, multi-gateway AI orchestration ecosystems, high-throughput asynchronous automation bots, and resilient Linux & Docker server infrastructures.",
+        cta_explore: "Explore Architecture & Projects",
+        cta_vcard: "+ Save Contact (.vcf)",
+        sec_telemetry: "Live Ecosystem Telemetry & Latency Monitor",
+        sec_capabilities: "Technical Capabilities & Stack Matrix",
+        sec_projects: "Projects Archive & Architecture Inspector"
+      }
+    };
+
+    function toggleLanguage() {
+      lang = lang === 'id' ? 'en' : 'id';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[lang][k]) el.textContent = dict[lang][k];
+      });
+    }
+  </script>
+</body>
+</html>
