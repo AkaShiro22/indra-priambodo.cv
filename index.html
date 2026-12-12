@@ -785,27 +785,39 @@
     }
     runTypewriter();
 
-    // 6. Real-Time Latency Monitor (Sorted Fastest First)
+    // 6. Real-Time Latency Monitor (Tahan mode lokal content:// & production https://)
+    const isLocalFile = !window.location.protocol.startsWith("http");
+    const primaryUrl = isLocalFile ? "https://www.indra-priambodo.cv/" : window.location.origin + "/";
+
     const nodes = [
-      { label: "CV Primary Portal", url: "https://indra-priambodo.cv/" },
+      { label: "CV Primary Portal", url: primaryUrl, self: !isLocalFile },
       { label: "AI Multi-Gateway", url: "https://akashiro-ai.web.id/" },
       { label: "Virtual AI Tower", url: "https://tower.akashiro-ai.web.id/ceo" },
       { label: "Telegram Bot API", url: "https://api.telegram.org" }
     ];
 
     async function probeNode(node) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
       const t0 = performance.now();
       try {
-        await fetch(node.url, { mode: 'no-cors', cache: 'no-store' });
+        if (node.self) {
+          await fetch(window.location.href, { method: "HEAD", cache: "no-store", signal: controller.signal });
+        } else {
+          await fetch(node.url, { mode: "no-cors", cache: "no-store", signal: controller.signal });
+        }
         const ms = Math.max(1, Math.round(performance.now() - t0));
         return { ...node, ms, up: true };
-      } catch {
+      } catch (e) {
         return { ...node, ms: 9999, up: false };
+      } finally {
+        clearTimeout(timer);
       }
     }
 
     async function measureAllEndpoints() {
-      const grid = document.getElementById('telemetryGrid');
+      const grid = document.getElementById("telemetryGrid");
+      if (!grid) return;
       grid.innerHTML = `<div class="col-span-full text-xs font-mono accent-text animate-pulse">Memindai latensi node aktif...</div>`;
       const res = await Promise.all(nodes.map(probeNode));
       res.sort((a, b) => a.ms - b.ms);
@@ -821,11 +833,11 @@
               ${n.up ? n.ms + ' ms' : 'DOWN'}
             </span>
           </div>
-          <div class="text-[11px] font-mono text-slate-400 truncate">${n.url.replace('https://', '')}</div>
+          <div class="text-[11px] font-mono text-slate-400 truncate">${n.url.replace(/^https?:\/\//, '')}</div>
         </div>
       `).join('');
     }
-    measureAllEndpoints();
+    measureAllEndpoints();    
 
     // 7. Project Filter
     function filterProjects(cat, btn) {
